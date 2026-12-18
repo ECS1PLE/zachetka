@@ -1,0 +1,279 @@
+core part|ядро, основная часть
+bundled with|поставляемый в комплекте с
+disrupt|нарушать работу, разрушать
+practical joke|розыгрыш
+supervisory program|программа-диспетчер
+boot loader|загрузчик операционной системы
+shell|оболочка
+device driver|драйвер устройства
+disk rescue|аварийный спасательный диск
+compression utility|архиватор, программа для сжатия данных
+essential|очень важный, существенный
+carry out specific tasks|выполнять определённые задания
+provide services|предоставлять услуги
+a particular type of device|конкретный тип устройства
+undesirable|нежелательный
+malicious software / malware|вредоносное программное обеспечение
+computer-related crimes|преступления, связанные с компьютерами
+harm|вредить
+be attached to|быть прикреплённым или подключённым к
+manage resources|управлять ресурсами
+depend on|зависеть от
+divide into groups|подразделить на группы
+common|распространённый
+range of tasks|спектр, диапазон задач
+at least|по крайней мере, как минимум
+do some work|выполнять работу
+be closely associated with|быть тесно связанным с
+disabled users|пользователи с ограниченными возможностями
+space on disk|место на диске
+extension|расширение
+control panel|панель управления
+by default|по умолчанию
+appearance of the screen|внешний вид экрана
+wireless connections|беспроводные соединения
+digital camera|цифровая камера
+various formats|различные форматы
+permanent|постоянный
+to avoid this|чтобы избежать этого
+customizing|настройка
+to provide options|предоставлять варианты
+background|фон
+performance|производительность
+multitasking|многозадачность
+source code|исходный код
+distribute|распространять
+appliances|электроприборы
+firmware|встроенное программное обеспечение, прошивка
+hardware|аппаратное обеспечение
+system software|системное программное обеспечение
+be aware of|знать о, быть осведомлённым о
+invisible|невидимый
+remain in memory|оставаться в памяти
+resident program|резидентная программа
+execute / carry out|выполнять
+visual|визуальный
+install|устанавливать
+reboot the computer|перезагружать компьютер
+partition a hard drive|разделять жёсткий диск на логические разделы
+boot drive|загрузочный диск
+interact|взаимодействовать
+memorize|запоминать
+respond to|отвечать на, реагировать на, откликаться на
+prompt|подсказка
+facilitate interaction|облегчать взаимодействие
+emphasis|акцент, особое внимание
+nested folders|вложенные папки
+consistency|целостность, постоянство, единообразие
+similar|похожий, аналогичный
+desktop|рабочий стол
+window|окно
+icon|значок, иконка
+folder|папка
+menu bar|строка меню
+drop-down menu / pull-down menu|выпадающее меню
+scroll bar|полоса прокрутки
+menu|меню
+minimise button|кнопка «Свернуть»
+maximise button|кнопка «Развернуть»
+title bar|строка заголовка окна
+filename|имя файла
+left-hand pane|левая панель
+tab|вкладка
+check box|флажок, галочка
+radio button|переключатель для выбора одного варианта
+set of instructions|набор команд
+solution of a problem|решение задачи
+unfortunately|к сожалению
+ordinary language|обычный язык
+natural language|естественный язык
+means of communication|средство коммуникации
+be similar to|быть похожим на, быть аналогичным чему-либо
+be associated with|ассоциироваться с, быть связанным с
+be restricted to|быть ограниченным чем-либо
+be equivalent to|быть эквивалентным чему-либо
+overcome a problem|преодолеть проблему
+rather than|вместо, в отличие от
+source program|исходная программа
+compiler|компилятор
+linker / link editor|компоновщик, редактор связей
+exception|исключение
+feedback|обратная связь
+patches|патчи, исправления
+meaningful task|содержательная, значимая задача
+random|случайный
+proof|доказательство, подтверждение
+be desperate|быть в отчаянии
+be wary|опасаться, быть осторожным
+abbreviate|сокращать
+complexity|сложность
+complain|жаловаться
+fix problems|устранять проблемы
+flowchart|блок-схема алгоритма
+occur in programs|возникать в программах
+step-by-step|пошаговый
+ordinary spoken natural language|обычный разговорный естественный язык
+technique of detecting|метод обнаружения
+binary|двоичный
+convert into|преобразовывать в
+restrict|ограничивать
+low- and high-level languages|языки низкого и высокого уровня
+overcome|преодолевать
+on compilation|при компиляции
+source file|исходный файл
+object file|объектный файл
+executable file|исполняемый файл
+sequence of instructions|последовательность инструкций
+detect errors|обнаруживать ошибки
+constant|константа
+variable|переменная
+value of a variable|значение переменной
+spreadsheet|электронная таблица
+desktop publishing program|настольная издательская система
+ribbon|лента
+gallery|галерея
+tool|инструмент
+point to an item|навести указатель на элемент
+catchy|привлекающий внимание, запоминающийся
+edit|редактировать
+enhance / enhancing|улучшать / улучшение
+relational database|реляционная база данных
+shared workspace|общее рабочее пространство
+dialog box launcher|кнопка открытия диалогового окна
+dialog box|диалоговое окно
+contextual tab|контекстная вкладка
+selected object|выделенный объект
+execute a command|выполнить команду
+put-together look|аккуратный, цельный вид
+crop|обрезать, кадрировать
+transmute|преобразовывать, превращать
+shape|фигура, форма
+catchy placement|привлекающее внимание размещение
+blurb / advertising blurb|короткий рекламный текст
+word processor|текстовый процессор
+step-by-step procedure|пошаговая процедура
+three-dimensional|трёхмерный
+without a lot of effort|без особых усилий
+template|шаблон
+track changes|отслеживать изменения
+spelling|правописание, орфография
+word count|подсчёт слов, счётчик слов
+heading|заголовок
+footnote|сноска
+mail merge|слияние документов
+italic|курсив
+pale|бледный
+watermark|водяной знак
+page break|разрыв страницы
+clipboard|буфер обмена
+spell checker|средство проверки орфографии
+instance|экземпляр, вхождение слова или фразы
+alter a document|изменить документ
+sequence of commands|последовательность команд
+heading style|стиль заголовка
+apply|применять
+when required|когда требуется
+margin|поле страницы
+indent|отступ
+bullet|маркер списка
+spacing|интервал
+underline|подчёркивать, подчёркивание
+bold|полужирный шрифт
+verify|проверить, подтвердить
+incorrect formula|неправильная формула
+equal sign|знак равенства
+calculate values|рассчитать значения
+chart creator|средство создания диаграмм
+reveal mistakes|выявить ошибки
+insert cells|вставить ячейки
+convince readers|убедить читателей
+describe charts|описать диаграммы
+reset formatting|сбросить форматирование
+stock management|управление запасами
+recruitment|подбор персонала
+profit|прибыль
+tax|налог
+loan|кредит, заём
+shares|акции
+volume|объём
+satisfaction survey|опрос об удовлетворённости
+advertisement / ad / advert|рекламное объявление
+competitor|конкурент
+quantity|количество
+manual|руководство
+store data|хранить данные
+key field / key fields|ключевое поле / ключевые поля
+retrieve data|извлекать данные
+sort a table by a field|сортировать таблицу по полю
+report|отчёт
+form|форма
+table|таблица
+a single record|одна запись
+create a report from several records from different tables|создать отчёт из нескольких записей из разных таблиц
+enter data into a form|ввести данные в форму
+for this reason / therefore|по этой причине / следовательно
+length of employment|стаж, длительность работы
+a large amount of information|большое количество информации
+update files|обновить файлы
+keep track of market trends|отслеживать тенденции на рынке
+a certain condition|определённое условие
+query function|функция запроса
+according to a condition|в соответствии с условием
+search by name|искать по имени
+network facilities|сетевые средства, сетевые возможности
+withdraw money|снять деньги
+emergency service vehicle|автомобиль аварийной службы
+premise / premises|помещение, территория
+encryption|шифрование
+intercept|перехватывать
+data packets|пакеты данных
+broadband cable|широкополосный кабель
+destination|пункт назначения
+attempt|пытаться
+gain access|получить доступ
+for instance|например
+might be stuck|может застрять
+expertise|опыт, профессиональные знания
+short range / short-range|малая дальность / ближнего действия
+LAN (local area network)|локальная сеть
+network architecture|архитектура сети
+nodes|узлы сети
+protocol|протокол
+transceiver|приёмопередатчик
+gateway|шлюз
+wireless computer networks|беспроводные компьютерные сети
+securely withdraw money from an ATM|безопасно снять деньги в банкомате
+each transaction is recorded|каждая операция записывается
+daily limit|дневной лимит
+headquarters|главный офис, штаб-квартира
+be built into a device|быть встроенным в устройство
+network topology|топология сети
+attempt to intercept messages|пытаться перехватывать сообщения
+bus|шина
+ring|кольцо
+mesh topology|ячеистая топология
+star|звезда
+modem|модем
+router|маршрутизатор, роутер
+wired|проводной
+broadband|широкополосный
+security risks|риски безопасности
+data collision|коллизия, конфликт данных
+set up a network|настроить сеть
+private network|частная сеть
+public network|общедоступная сеть
+discuss recommendations|обсудить рекомендации
+networking hardware / network equipment|сетевое оборудование
+compatible with the operating system|совместимый с операционной системой
+in addition|кроме того
+a major advantage|большое преимущество
+unlike|в отличие от
+close to each other|близко друг к другу
+dial-up connection|соединение по модему
+connect devices over a small area|соединять устройства на небольшой территории
+packet switching|коммутация пакетов
+extreme flexibility|исключительная гибкость
+scalability|масштабируемость
+academic|научный, академический
+mental picture|мысленная картина, представление
+cellular technology|технология сотовой связи
