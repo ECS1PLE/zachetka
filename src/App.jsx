@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { ParticipantForm } from './ParticipantForm.jsx';
 import { Round } from './Round.jsx';
 import { readScores, saveScores, scoreAnswer, startRound, words } from './vocabulary.js';
@@ -86,40 +87,43 @@ export default function App() {
   }
 
   return (
-    <div className="shell">
-      <header className="site-header">
-        <div className="wordmark" role="img" aria-label="Histeria x ETU" lang="en">
-          <span className="wordmark-service">
-            <span className="brand-mark" aria-hidden="true"><i /><i /></span>
-            <span>Histeria</span>
-          </span>
-          <span className="wordmark-cross" aria-hidden="true">×</span>
-          <span className="wordmark-partner">
-            <span aria-hidden="true">[</span>ETU<span aria-hidden="true">]</span>
-          </span>
-        </div>
-        {participant ? (
-          <div className="participant">
-            <p>{participant.name} <span>Группа {participant.group}</span></p>
-            <button type="button" onClick={() => changeParticipant(null)}>Сменить участника</button>
+    <>
+      <div className="shell">
+        <header className="site-header">
+          <div className="wordmark" role="img" aria-label="Histeria x ETU" lang="en">
+            <span className="wordmark-service">
+              <span className="brand-mark" aria-hidden="true"><i /><i /></span>
+              <span>Histeria</span>
+            </span>
+            <span className="wordmark-cross" aria-hidden="true">×</span>
+            <span className="wordmark-partner">
+              <span aria-hidden="true">[</span>ETU<span aria-hidden="true">]</span>
+            </span>
           </div>
-        ) : <span className="header-caption">Тренажёр английского</span>}
-      </header>
-      <main>
-        {participant ? <Trainer participant={participant} /> : (
-          <div className="welcome">
-            <section className="welcome-intro" aria-labelledby="welcome-title">
-              <div className="welcome-copy">
-                <h1 id="welcome-title">Словарный<br /><span>спринт</span></h1>
-                <p>{words.length} слов и выражений для тренировки и зачёта.</p>
-              </div>
-              <div className="welcome-art" aria-hidden="true" />
-            </section>
-            <ParticipantForm onEnter={changeParticipant} />
-          </div>
-        )}
-      </main>
-    </div>
+          {participant ? (
+            <div className="participant">
+              <p>{participant.name} <span>Группа {participant.group}</span></p>
+              <button type="button" onClick={() => changeParticipant(null)}>Сменить участника</button>
+            </div>
+          ) : <span className="header-caption">Тренажёр английского</span>}
+        </header>
+        <main>
+          {participant ? <Trainer participant={participant} /> : (
+            <div className="welcome">
+              <section className="welcome-intro" aria-labelledby="welcome-title">
+                <div className="welcome-copy">
+                  <h1 id="welcome-title">Словарный<br /><span>спринт</span></h1>
+                  <p>{words.length} слов и выражений для тренировки и зачёта.</p>
+                </div>
+                <div className="welcome-art" aria-hidden="true" />
+              </section>
+              <ParticipantForm onEnter={changeParticipant} />
+            </div>
+          )}
+        </main>
+      </div>
+      <Analytics />
+    </>
   );
 }
 
