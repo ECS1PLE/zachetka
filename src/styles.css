@@ -337,6 +337,21 @@ button.primary:not(:disabled):hover {
   margin-inline: auto;
   animation: rise 500ms var(--ease) both;
 }
+.trainer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stats-button {
+  font-size: .9rem;
+  font-weight: 700;
+}
+.stats-button[aria-pressed="true"] {
+  border-color: var(--etu-gold);
+  color: var(--accent);
+}
 .mode-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -467,11 +482,6 @@ button.primary:not(:disabled):hover {
   font-size: .9rem;
 }
 .feedback:not(:empty) { animation: rise 320ms var(--ease) both; }
-.round-hint {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
 .summary h2 { font-size: clamp(1.6rem, 4vw, 2.75rem); }
 .summary p {
   margin-top: 8px;
@@ -484,6 +494,65 @@ button.primary:not(:disabled):hover {
   gap: 8px;
   margin-top: 18px;
 }
+
+.stats-metrics,
+.stats-charts {
+  display: grid;
+  gap: 12px;
+}
+.stats-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  margin: 0 0 18px;
+}
+.stats-charts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+.stats-metrics > div,
+.chart-card {
+  min-width: 0;
+  padding: clamp(10px, 2.4vw, 16px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #101b2c;
+}
+.stats-metrics dt { color: var(--muted); font-size: .78rem; }
+.stats-metrics dd {
+  margin: 4px 0 0;
+  color: var(--accent-edge);
+  font-size: 1.16rem;
+  font-weight: 700;
+}
+.chart-card h2 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  letter-spacing: -.025em;
+}
+.personal-chart { min-width: 0; min-height: 224px; }
+.chart-empty { padding-block: 35px; }
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+.chart-legend > div { display: flex; align-items: center; gap: 6px; }
+.chart-legend > div::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+.chart-legend > .legend-incorrect::before { background: #5d93db; }
+.chart-legend dd { margin: 0; color: var(--ink); }
+.chart-details {
+  color: var(--muted);
+  font-size: .8rem;
+}
+.chart-details summary { cursor: pointer; }
+.chart-details ol { margin-bottom: 0; padding-inline-start: 2rem; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }

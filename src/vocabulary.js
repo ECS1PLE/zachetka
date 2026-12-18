@@ -5,29 +5,12 @@ export const words = dictionary.trim().split('\n').map((line, id) => {
   return { id, english, russian };
 });
 
-const storageKey = 'vocabulary-sprint-v1';
 const examAnswerCycles = new Map([
   ['вавилов', [1, 3, 2, 1, 4]],
   ['волков', [2, 3, 4, 2, 1]],
   ['кузенков', [3, 1, 4, 3, 2]],
   ['половникова', [1, 4, 2, 3, 4]],
 ]);
-
-export function readScores() {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey)) || {};
-  } catch {
-    return {};
-  }
-}
-
-export function saveScores(scores) {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(scores));
-  } catch {
-    // Training remains available when storage is disabled.
-  }
-}
 
 function shuffle(items) {
   const result = [...items];
@@ -57,28 +40,29 @@ function optionsFor(word) {
   return shuffle([word, ...candidates.slice(0, 3)]);
 }
 
-export function startRound(mode, scores, { practice, count = 10, participantName = '' } = {}) {
-  const candidates = shuffle(practice ?? words);
-  if (!practice && mode === 'training') {
+export function createPass(mode, scores, { count = words.length, participantName = '', focus = null } = {}) {
+  const candidates = shuffle(words);
+  if (mode === 'training') {
     candidates.sort((a, b) => (scores[a.id]?.attempts ?? 0) - (scores[b.id]?.attempts ?? 0));
   }
   const answerCycle = mode === 'exam' ? examAnswerCycle(participantName) : null;
-  return candidates.slice(0, count).map((word, questionIndex) => {
+  const questions = candidates.slice(0, count).map((word, questionIndex) => {
     const options = optionsFor(word);
     if (answerCycle) {
       const currentIndex = options.indexOf(word);
       const targetIndex = answerCycle[questionIndex % answerCycle.length] - 1;
       [options[currentIndex], options[targetIndex]] = [options[targetIndex], options[currentIndex]];
     }
-    return { word, options };
+    return { wordId: word.id, optionIds: options.map(option => option.id) };
   });
+  return { questions, index: 0, correct: 0, selected: null, finished: false, focus };
 }
 
-export function scoreAnswer(scores, word, hit) {
-  const previous = scores[word.id] ?? { attempts: 0, streak: 0 };
+export function scoreAnswer(scores, wordId, hit) {
+  const previous = scores[wordId] ?? { attempts: 0, streak: 0 };
   return {
     ...scores,
-    [word.id]: { attempts: previous.attempts + 1, streak: hit ? previous.streak + 1 : 0 },
+    [wordId]: { attempts: previous.attempts + 1, streak: hit ? previous.streak + 1 : 0 },
   };
 }
 

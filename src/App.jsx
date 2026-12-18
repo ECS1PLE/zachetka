@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ParticipantForm } from './ParticipantForm.jsx';
 import { Round } from './Round.jsx';
-import { readScores, saveScores, scoreAnswer, startRound, words } from './vocabulary.js';
+import { createProgressStore } from './participantProgress.js';
+import { createPass, scoreAnswer, words } from './vocabulary.js';
+
+const PersonalStats = lazy(() => import('./PersonalStats.jsx'));
 
 const modes = [
   ['training', 'Тренировка'],
@@ -18,24 +21,6 @@ function readParticipant() {
     // The form is also available when browser storage is disabled.
   }
   return null;
-}
-
-function createRound(mode, scores, options, focus = null) {
-  const questions = startRound(mode, scores, options);
-  return {
-    questions,
-    index: 0,
-    correct: 0,
-    selected: null,
-    mistakes: [],
-    finished: false,
-    focus,
-  };
-}
-
-function initialState() {
-  const scores = readScores();
-  return { mode: 'training', scores, round: createRound('training', scores) };
 }
 
 function ExamSetup({ count, onStart }) {
@@ -124,100 +109,119 @@ export default function App() {
 }
 
 function Trainer({ participant }) {
-  const [session, setSession] = useState(initialState);
+  const [mode, setMode] = useState('training');
+  const [exam, setExam] = useState(null);
   const [examCount, setExamCount] = useState(10);
-  const { mode, scores, round } = session;
+  const [store] = useState(() => createProgressStore(participant));
+  const progress = useSyncExternalStore(store.subscribe, store.getSnapshot);
   const isExam = mode === 'exam';
-
-  useEffect(() => {
-    saveScores(scores);
-  }, [scores]);
-
-  function changeMode(nextMode) {
-    setSession({
-      mode: nextMode,
-      scores,
-      round: nextMode === 'exam' ? null : createRound(nextMode, scores),
-    });
-  }
+  const showStats = mode === 'statistics';
+  const round = isExam ? exam : progress.training;
 
   function startExam(count) {
     setExamCount(count);
-    const options = { count, participantName: participant.name };
-    setSession({ ...session, round: createRound('exam', scores, options, 'question') });
+    const id = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
+    const options = { count, participantName: participant.name, focus: 'question' };
+    setExam({ ...createPass('exam', {}, options), id });
   }
 
-  function answer(option) {
-    setSession(current => {
-      const currentRound = current.round;
-      if (currentRound !== round || currentRound?.finished || currentRound?.selected !== null) return current;
+  function answer(optionId) {
+    if (round.finished || round.selected !== null) return;
 
-      const { word } = currentRound.questions[currentRound.index];
-      const hit = option.id === word.id;
+    const { wordId } = round.questions[round.index];
+    const hit = optionId === wordId;
+    const correct = round.correct + Number(hit);
+    const last = round.index + 1 === round.questions.length;
+    const updated = { ...round, selected: optionId, correct, focus: 'next' };
+
+    if (isExam) {
+      setExam(current => current === round ? updated : current);
+      if (last) {
+        const result = { id: round.id, correct, total: round.questions.length, date: Date.now() };
+        store.update(current => current.exams.some(attempt => attempt.id === result.id)
+          ? current
+          : { ...current, exams: [...current.exams, result] });
+      }
+      return;
+    }
+
+    store.update(current => {
+      if (current.training !== round) return current;
       return {
         ...current,
-        scores: current.mode === 'exam' ? current.scores : scoreAnswer(current.scores, word, hit),
-        round: {
-          ...currentRound,
-          selected: option.id,
-          correct: currentRound.correct + Number(hit),
-          mistakes: hit ? currentRound.mistakes : [...currentRound.mistakes, word],
-          focus: 'next',
+        training: updated,
+        scores: scoreAnswer(current.scores, wordId, hit),
+        totals: {
+          correct: current.totals.correct + Number(hit),
+          incorrect: current.totals.incorrect + Number(!hit),
+          completed: current.totals.completed + Number(last),
         },
       };
     });
   }
 
-  function nextQuestion() {
-    setSession(current => {
-      if (current.round !== round || round.selected === null || round.finished) return current;
+  function updateRound(update) {
+    if (isExam) {
+      setExam(current => current === round ? update(current) : current);
+    } else {
+      store.update(current => current.training === round
+        ? { ...current, training: update(current.training) }
+        : current);
+    }
+  }
 
-      const index = round.index + 1;
-      const finished = index === round.questions.length;
-      return {
-        ...current,
-        round: { ...round, index, finished, selected: null, focus: finished ? 'summary' : 'question' },
-      };
-    });
+  function nextQuestion() {
+    if (round.selected === null || round.finished) return;
+    const index = round.index + 1;
+    const finished = index === round.questions.length;
+    updateRound(current => ({
+      ...current, index, finished, selected: null, focus: finished ? 'summary' : 'question',
+    }));
   }
 
   function startAgain() {
     if (isExam) {
-      changeMode('exam');
+      setExam(null);
       return;
     }
-    setSession({ ...session, round: createRound(mode, scores, {}, 'question') });
-  }
-
-  function retryMistakes() {
-    const nextRound = createRound(mode, scores, { practice: round.mistakes }, 'question');
-    setSession({ ...session, round: nextRound });
+    store.update(current => current.training === round
+      ? { ...current, training: createPass('training', current.scores, { focus: 'question' }) }
+      : current);
   }
 
   return (
     <div className="trainer">
-      <nav className="mode-tabs" aria-label="Режимы тренажёра">
-        {modes.map(([value, label]) => (
-          <button key={value} aria-pressed={mode === value} onClick={() => changeMode(value)}>
-            {label}
-          </button>
-        ))}
-      </nav>
+      <div className="trainer-toolbar">
+        <nav className="mode-tabs" aria-label="Режимы тренажёра">
+          {modes.map(([value, label]) => (
+            <button key={value} aria-pressed={mode === value} onClick={() => setMode(value)}>
+              {label}
+            </button>
+          ))}
+        </nav>
+        <button className="stats-button" aria-pressed={showStats} onClick={() => setMode('statistics')}>
+          Статистика
+        </button>
+      </div>
       <section className="board trainer-board" aria-labelledby="trainer-title">
-        <h1 id="trainer-title">{isExam ? 'Зачет' : 'Тренировка'}</h1>
-        {round ? (
-          <Round
-            round={round}
-            examParticipant={isExam ? participant : null}
-            mastered={words.filter(word => scores[word.id]?.streak >= 2).length}
-            onAnswer={answer}
-            onNext={nextQuestion}
-            onAgain={startAgain}
-            onRetry={retryMistakes}
-          />
-        ) : <ExamSetup count={examCount} onStart={startExam} />}
-        {!isExam && (
-          <p className="hint round-hint">Раунд — до 10 слов. Два верных ответа подряд засчитывают слово как выученное.</p>
+        <h1 id="trainer-title">{showStats ? 'Статистика' : isExam ? 'Зачет' : 'Тренировка'}</h1>
+        {showStats ? (
+          <Suspense fallback={<p role="status">Загружаем статистику…</p>}>
+            <PersonalStats progress={progress} />
+          </Suspense>
+        ) : (
+          <>
+            {round ? (
+              <Round
+                round={round}
+                examParticipant={isExam ? participant : null}
+                mastered={words.filter(word => progress.scores[word.id]?.streak >= 2).length}
+                onAnswer={answer}
+                onNext={nextQuestion}
+                onAgain={startAgain}
+              />
+            ) : <ExamSetup count={examCount} onStart={startExam} />}
+          </>
         )}
       </section>
     </div>
