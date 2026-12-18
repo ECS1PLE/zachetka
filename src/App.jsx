@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { ParticipantForm } from './ParticipantForm.jsx';
 import { Round } from './Round.jsx';
 import { createProgressStore } from './participantProgress.js';
@@ -104,6 +105,7 @@ export default function App() {
           </div>
         )}
       </main>
+      <Analytics />
     </div>
   );
 }
